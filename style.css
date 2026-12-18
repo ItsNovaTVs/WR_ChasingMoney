@@ -1,0 +1,699 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #e7e7e7;
+    margin: 0;
+    padding: 1px 0 40px;
+}
+
+.bildschirm {
+    background-color: white;
+    width: 48%;
+    max-width: 600px;
+    margin: 24px auto 0;
+    border-radius: 28px;
+    padding: 28px 34px;
+}
+
+/* Ergebnisbildschirm: Größe bleibt unverändert */
+
+.bildschirm.ergebnis-modus {
+    width: 96%;
+    max-width: 1400px;
+}
+
+.bildschirm h1 {
+    font-size: 50px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.quiz {
+    padding: 20px 0;
+}
+
+.quiz h2 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.btn {
+    font-size: 16px;
+    font-weight: 540;
+    width: 100%;
+    border: 1px solid;
+    padding: 10px;
+    margin: 7px 0;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn:hover,
+.btn.selected {
+    background-color: antiquewhite;
+    color: black;
+}
+
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#weiter-btn,
+#zurueck-btn {
+    font-weight: 500;
+    width: 150px;
+    border: 0;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#weiter-btn {
+    background-color: black;
+    color: white;
+}
+
+#zurueck-btn {
+    background-color: lightgray;
+    color: black;
+    display: none;
+}
+
+.fehlermeldung {
+    display: none;
+    color: red;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.art-container {
+    display: flex;
+    gap: 10px;
+}
+
+.art-container .btn {
+    width: 50%;
+}
+
+/* Betragseingabe */
+
+.betrag-container {
+    margin-top: 20px;
+}
+
+.betrag-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.betrag-eingabe-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+#investitionsbetrag {
+    width: 100%;
+    padding: 12px 40px 12px 12px;
+    border: 1px solid #999;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+#investitionsbetrag:focus {
+    border-color: #287c58;
+}
+
+/* Pfeile des Zahlenfeldes entfernen */
+
+#investitionsbetrag::-webkit-inner-spin-button,
+#investitionsbetrag::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#investitionsbetrag {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.euro-zeichen {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    pointer-events: none;
+}
+
+/* Bewertungsfrage */
+
+.bewertung-container {
+    margin-top: 20px;
+}
+
+.bewertung {
+    margin-bottom: 30px;
+}
+
+.bewertung h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.skala {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.skala button {
+    flex: 1;
+    padding: 12px 0;
+    border: 1px solid black;
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.skala button:hover,
+.skala button.selected {
+    background-color: antiquewhite;
+    color: black;
+}
+
+.bewertung-notiz,
+.frage-notiz {
+    font-size: 14px;
+    color: gray;
+    line-height: 1.5;
+}
+
+.bewertung-notiz {
+    margin-bottom: 25px;
+    margin-top: 0;
+}
+
+.frage-notiz {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Ergebnisseite */
+
+.ergebnisse {
+    padding: 15px 0;
+}
+
+.ergebnisse[hidden] {
+    display: none;
+}
+
+.ergebnisse > h2 {
+    font-size: 30px;
+    margin: 0 0 22px;
+}
+
+.ergebnis-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* Diagrammbereich */
+
+.diagramm-bereich {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    background-color: #f8f8f6;
+    padding: 22px 20px;
+    border-radius: 18px;
+    min-width: 0;
+}
+
+.diagramm-wrapper {
+    width: 310px;
+    max-width: 100%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+#kreisdiagramm {
+    width: 100%;
+    display: block;
+    transform: rotate(-90deg);
+    overflow: visible;
+    outline: none !important;
+    border: 0;
+    box-shadow: none;
+}
+
+#kreisdiagramm:focus,
+#kreisdiagramm:focus-visible,
+#kreisdiagramm *:focus,
+#kreisdiagramm *:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.diagramm-segment {
+    fill: none;
+    stroke-width: 30;
+    cursor: pointer;
+    transition: stroke-width 0.2s, opacity 0.2s;
+    outline: none !important;
+}
+
+.diagramm-segment:hover,
+.diagramm-segment.aktiv {
+    stroke-width: 36;
+}
+
+.diagramm-mitte {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    text-align: center;
+    padding: 35px;
+}
+
+.diagramm-mitte strong {
+    font-size: 25px;
+}
+
+.diagramm-mitte span {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+}
+
+#diagramm-betrag {
+    font-weight: 600;
+    color: #333;
+}
+
+.diagramm-legendenbereich {
+    width: 100%;
+    min-width: 0;
+}
+
+.diagramm-legendenbereich h3 {
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.diagramm-legende {
+    display: grid;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+}
+
+.legenden-eintrag {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    border: 0;
+    background: white;
+    border-radius: 8px;
+    padding: 10px 11px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+    color: #222;
+}
+
+.legenden-eintrag:hover,
+.legenden-eintrag.ausgewaehlt {
+    background-color: #edf2eb;
+}
+
+.legenden-farbe {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.legenden-werte {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.legenden-prozent {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.legenden-betrag {
+    color: #777;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Einzelne Detailkarte */
+
+.detailbereich {
+    display: none;
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    background: white;
+}
+
+.detailbereich.sichtbar {
+    display: block;
+    animation: detailEinblenden 0.25s ease;
+}
+
+@keyframes detailEinblenden {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-kopf {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.detail-kopf h3 {
+    font-size: 23px;
+    margin: 0;
+}
+
+#detail-schliessen {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f0f0;
+    cursor: pointer;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.eignungs-box {
+    background-color: #edf2eb;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 14px;
+}
+
+.eignungs-box > span {
+    display: block;
+    color: #55705a;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    font-weight: bold;
+}
+
+.eignungs-box > strong {
+    display: block;
+    color: #385b42;
+    font-size: 27px;
+    margin-top: 4px;
+}
+
+.eignungs-begruendung {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(56, 91, 66, 0.18);
+}
+
+.eignungs-begruendung summary {
+    color: #385b42;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style-position: inside;
+}
+
+.begruendung-inhalt {
+    margin-top: 10px;
+    color: #4f5c50;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.begruendung-inhalt ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.begruendung-inhalt li {
+    margin: 5px 0;
+}
+
+/* Neue Tabelle der Eignungsbegründung */
+
+.begruendung-tabelle-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 14px;
+}
+
+.begruendung-tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.begruendung-tabelle th {
+    background-color: #edf2eb;
+    color: #385b42;
+    font-weight: 600;
+    text-align: left;
+    padding: 9px 7px;
+    border-bottom: 1px solid #dce5da;
+    overflow-wrap: anywhere;
+}
+
+.begruendung-tabelle td {
+    padding: 9px 7px;
+    border-bottom: 1px solid #e8e8e8;
+    color: #555;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.begruendung-tabelle th:first-child,
+.begruendung-tabelle td:first-child {
+    width: 27%;
+    font-weight: 600;
+    color: #405348;
+}
+
+.begruendung-tabelle th:nth-child(2),
+.begruendung-tabelle td:nth-child(2) {
+    width: 34%;
+}
+
+.begruendung-tabelle th:nth-child(3),
+.begruendung-tabelle td:nth-child(3) {
+    width: 39%;
+}
+
+.begruendung-zusatz {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background-color: #f7f8f5;
+    border-radius: 8px;
+    color: #4f5c50;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.begruendung-zusatz p {
+    margin: 5px 0;
+}
+
+.begruendung-zusatz strong {
+    color: #385b42;
+}
+
+.detail-beschreibung {
+    font-size: 13px;
+    color: #606860;
+    line-height: 1.5;
+    margin: 0 0 13px;
+}
+
+.detail-eigenschaft {
+    border-top: 1px solid #e8e8e8;
+    padding: 9px 0;
+}
+
+.detail-eigenschaft strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.detail-eigenschaft p {
+    color: #666;
+    font-size: 12px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.risiko-box {
+    background-color: #f7f2eb;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.risiko-box strong {
+    display: block;
+    color: #765d40;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.risiko-box ul {
+    color: #766b5e;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+    padding-left: 17px;
+}
+
+.risiko-box li {
+    margin: 4px 0;
+}
+
+/* Notgroschen-Hinweis */
+
+.notgroschen-hinweis {
+    background-color: #edf2eb;
+    border-left: 4px solid #287c58;
+    border-radius: 7px;
+    padding: 13px 16px;
+    margin-bottom: 20px;
+}
+
+.notgroschen-hinweis[hidden] {
+    display: none;
+}
+
+.notgroschen-hinweis strong {
+    display: block;
+    color: #285d43;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.notgroschen-hinweis p {
+    margin: 0;
+    color: #405348;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#neustart-btn {
+    margin-top: 20px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+
+    .bildschirm,
+    .bildschirm.ergebnis-modus {
+        width: 96%;
+        max-width: none;
+        margin-top: 12px;
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .bildschirm h1 {
+        font-size: 38px;
+    }
+
+    .ergebnis-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .detailbereich {
+        padding: 16px;
+    }
+
+    .diagramm-bereich {
+        gap: 16px;
+    }
+
+    .diagramm-wrapper {
+        width: 250px;
+    }
+
+    .begruendung-tabelle {
+        font-size: 11px;
+    }
+
+    .begruendung-tabelle th,
+    .begruendung-tabelle td {
+        padding: 8px 5px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .skala {
+        gap: 5px;
+    }
+
+    .skala button {
+        padding: 10px 0;
+    }
+
+    #weiter-btn,
+    #zurueck-btn {
+        width: 120px;
+    }
+}

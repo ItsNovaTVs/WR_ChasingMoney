@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Chasing Money</title>
+</head>
+<body>
+
+    <div class="bildschirm">
+
+        <h1>Chasing Money</h1>
+
+        <div class="quiz" id="quiz">
+
+            <div id="frage-container">
+                <h2 id="frage" class="frage"></h2>
+                <div id="antworten"></div>
+
+                <p id="fehlermeldung" class="fehlermeldung">
+                    Bitte wählen Sie zuerst eine Antwort aus.
+                </p>
+            </div>
+
+            <div class="navigation-buttons">
+                <button id="zurueck-btn" type="button">Zurück</button>
+                <button id="weiter-btn" type="button">Weiter</button>
+            </div>
+
+        </div>
+
+        <section id="ergebnisse" class="ergebnisse" hidden>
+
+            <h2>Ihre Ergebnisse</h2>
+
+            <div id="notgroschen-hinweis" class="notgroschen-hinweis" hidden>
+                <strong>Hinweis zum Notgroschen</strong>
+                <p id="notgroschen-text"></p>
+            </div>
+
+            <div class="ergebnis-layout">
+
+                <section class="diagramm-bereich">
+
+                    <div class="diagramm-wrapper">
+                        <svg id="kreisdiagramm"
+                             viewBox="0 0 200 200"
+                             role="group"
+                             aria-label="Interaktives Kreisdiagramm">
+
+                            <circle cx="100" cy="100" r="72"
+                                    fill="none"
+                                    stroke="#eeeeee"
+                                    stroke-width="30">
+                            </circle>
+
+                        </svg>
+
+                        <div class="diagramm-mitte">
+                            <strong id="diagramm-prozent"></strong>
+                            <span id="diagramm-label"></span>
+                            <span id="diagramm-betrag"></span>
+                        </div>
+                    </div>
+
+                    <div class="diagramm-legendenbereich">
+                        <h3>Ihre Anlageformen</h3>
+                        <div id="diagramm-legende" class="diagramm-legende"></div>
+                    </div>
+
+                </section>
+
+                <aside id="detailbereich" class="detailbereich">
+
+                    <div class="detail-kopf">
+                        <h3 id="detail-titel"></h3>
+
+                        <button id="detail-schliessen"
+                                type="button"
+                                aria-label="Detailansicht schließen">
+                            ×
+                        </button>
+                    </div>
+
+                    <div class="eignungs-box">
+                        <span>Eignungsbewertung</span>
+                        <strong id="detail-eignung"></strong>
+
+                        <details class="eignungs-begruendung">
+                            <summary>Warum diese Bewertung?</summary>
+                            <div id="detail-begruendung"
+                                 class="begruendung-inhalt"></div>
+                        </details>
+                    </div>
+
+                    <p id="detail-beschreibung"
+                       class="detail-beschreibung"></p>
+
+                    <div id="detail-eigenschaften"></div>
+
+                    <div class="risiko-box">
+                        <strong>Risiken und Hinweise</strong>
+                        <ul id="detail-risiko"></ul>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <button id="neustart-btn" type="button">
+                Quiz neu starten
+            </button>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
